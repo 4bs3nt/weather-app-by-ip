@@ -15,7 +15,7 @@ def get_location(ip):
 
 def get_weather(lat, lon):
     weather_request = requests.get(
-        f"https://api.openweathermap.org/data/2.5/weather?lat={lat}&lon={lon}&appid={WEATHER_KEY}&lang=ru&units=metric"
+        f"https://api.openweathermap.org/data/2.5/weather?lat={lat}&lon={lon}&appid={WEATHER_KEY}&lang=en&units=metric"
     )
     return weather_request.json()
 
@@ -33,11 +33,11 @@ def update_weather():
 
         time = datetime.datetime.now().strftime("%H:%M:%S")
 
-        label_city.configure(text=f"Город: {name}")
-        weather_desc.configure(text=f"Погода: {description}")
-        temp_label.configure(text=f"Температура: {temp}°C")
-        feels_label.configure(text=f"Ощущается как: {feels_like}°C")
-        time_label.configure(text=f"Время обновления: {time}")
+        label_city.configure(text=f"City: {name}")
+        weather_desc.configure(text=f"Weather: {description}")
+        temp_label.configure(text=f"Temperature: {temp}°C")
+        feels_label.configure(text=f"Feels like: {feels_like}°C")
+        time_label.configure(text=f"Last updated: {time}")
 
         icon_url = f"https://openweathermap.org/img/wn/{icon_code}@2x.png"
         icon_data = requests.get(icon_url).content
@@ -48,32 +48,32 @@ def update_weather():
         icon_label.image = icon
 
     except Exception as e:
-        label_city.configure(text="Ошибка при получении данных")
-        print("Ошибка:", e)
+        label_city.configure(text="Error fetching data")
+        print("Error:", e)
 
 app = customtkinter.CTk()
 app.title("Weather app")
 app.geometry("600x450")
 
-label_city = customtkinter.CTkLabel(app, text="Город: ", font=("Helvetica", 14))
+label_city = customtkinter.CTkLabel(app, text="City: ", font=("Helvetica", 14))
 label_city.pack(pady=10)
 
-weather_desc = customtkinter.CTkLabel(app, text="Погода: ", font=("Helvetica", 14))
+weather_desc = customtkinter.CTkLabel(app, text="Weather: ", font=("Helvetica", 14))
 weather_desc.pack()
 
 icon_label = customtkinter.CTkLabel(app, text="")
 icon_label.pack(pady=5)
 
-temp_label = customtkinter.CTkLabel(app, text="Температура: ", font=("Helvetica", 14))
+temp_label = customtkinter.CTkLabel(app, text="Temperature: ", font=("Helvetica", 14))
 temp_label.pack(pady=10)
 
-feels_label = customtkinter.CTkLabel(app, text="Ощущается как: ", font=("Helvetica", 14))
+feels_label = customtkinter.CTkLabel(app, text="Feels like: ", font=("Helvetica", 14))
 feels_label.pack(pady=10)
 
-time_label = customtkinter.CTkLabel(app, text=f"Время обновления: ")
+time_label = customtkinter.CTkLabel(app, text=f"Last updated: ")
 time_label.pack(pady=15)
 
-update_button = customtkinter.CTkButton(app, text="Обновить погоду", command=update_weather)
+update_button = customtkinter.CTkButton(app, text="Update weather", command=update_weather)
 update_button.pack(pady=10)
 
 update_weather()
