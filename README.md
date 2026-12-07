@@ -1,22 +1,19 @@
 # Weather App 
 
-Простое приложение на Python с GUI (customtkinter), показывающее текущую погоду по IP.
+A simple Python app with a GUI (customtkinter) that shows the current weather based on your IP.
 
-## Возможности
+## Features
 
-Автоматическое определение местоположения
-Погода на русском языке
-Иконка с погодой
-Обновление по нажатию
+- Automatic location detection
+- Weather icon
+- Refresh on button click
 
-## Перед запуском
-Не забудьте создать файл key.py с:
+## Before running
+Don't forget to create a key.py file with:
 
-WEATHER_KEY = "ваш_ключ_от_openweathermap"
-
-IP_KEY = "ваш_ключ_от_ip2location"
+WEATHER_KEY = "your_openweathermap_key"
+IP_KEY = "your_ip2location_key"
 
 
-Также установите зависимости:
-
+## Install dependencies:
 pip install -r requirements.txt
